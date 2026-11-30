@@ -14,7 +14,13 @@ jobs:
     - uses: jakejarvis/s3-sync-action@master
       with:
         args: --acl public-read --follow-symlinks --delete
+    # Tells CloudFront to drop its cached copies so the new files show right away.
+    # Skipped until the CLOUDFRONT_DISTRIBUTION_ID secret is set.
+    - name: Refresh CloudFront cache
+      if: env.CLOUDFRONT_DISTRIBUTION_ID != ''
+      run: aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*"
     env:
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
       AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}

@@ -1,0 +1,22 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>ClipForge - Signing in</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<style>body{font-family:sans-serif;max-width:36em;margin:4em auto;padding:0 1em;line-height:1.5}</style>
+	</head>
+	<body>
+		<h2>Finishing sign-in&hellip;</h2>
+		<p>Sending you back to ClipForge on this computer. If nothing happens, make sure ClipForge is running, then <a id="go" href="http://localhost:8765/">open ClipForge</a>.</p>
+		<script>
+			// TikTok only accepts https redirect addresses, so it sends the sign-in code here
+			// and this page passes it on to ClipForge running locally. The code is useless
+			// without the app's secret, which never leaves the user's computer.
+			var target = "http://localhost:8765/auth/tiktok/callback" + window.location.search;
+			document.getElementById("go").href = target;
+			window.location.replace(target);
+		</script>
+	</body>
+</html>

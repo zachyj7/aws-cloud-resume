@@ -6,14 +6,27 @@ on:
     - main
   workflow_dispatch:
 
+# The job only needs to read the repository; the AWS keys come from repo secrets.
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@master
-    - uses: jakejarvis/s3-sync-action@master
+    # Actions are pinned to exact commits (tag in the comment), so a changed or hijacked tag can't run
+    # with the AWS keys. To update, look up the new release's commit and change both.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        args: --acl public-read --follow-symlinks --delete
+        persist-credentials: false
+    - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: us-east-1
+    # The AWS CLI comes with the runner. Same upload as before: public-read files, removed files deleted.
+    - name: Upload to S3
+      run: aws s3 sync CloudResume "s3://$AWS_S3_BUCKET" --acl public-read --follow-symlinks --delete
     # Tells CloudFront to drop its cached copies so the new files show right away.
     # Skipped until the CLOUDFRONT_DISTRIBUTION_ID secret is set.
     - name: Refresh CloudFront cache
@@ -22,7 +35,3 @@ jobs:
     env:
       CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
       AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-      AWS_REGION: 'us-east-1'
-      SOURCE_DIR: 'CloudResume'

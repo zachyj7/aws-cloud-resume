@@ -7,6 +7,35 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			/* Resume section: left-aligned columns, so it is wide and short. */
+			#main > .main.resume { padding: 3em 3em 2em; text-align: left; }
+			.resume h2 { font-size: 1.35em; margin: 0 0 0.7em; padding-bottom: 0.2em; border-bottom: solid 2px #8cc9f0; }
+			.resume h4 { font-size: 0.9em; font-weight: 400; line-height: 1.3; margin: 0; }
+			.resume .skills, .resume .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3em 3em; margin: 0 0 2em; }
+			.resume .skills { gap: 0.5em 3em; font-size: 0.75em; line-height: 1.45; }
+			.resume .skills div { display: grid; grid-template-columns: 9.5em 1fr; }
+			.resume .skills dt { font-weight: 400; margin: 0; }
+			.resume .skills dd { margin: 0; }
+			.resume .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+			.resume .top span { flex-shrink: 0; font-size: 0.7em; white-space: nowrap; }
+			.resume .at, .resume .note { font-size: 0.75em; line-height: 1.45; margin: 0.15em 0 0; }
+			.resume article ul { font-size: 0.75em; line-height: 1.45; margin: 0.4em 0 0; padding-left: 1.2em; }
+			.resume article li { padding-left: 0.2em; }
+			@media screen and (max-width: 980px) {
+				#main > .main.resume { padding: 2.5em 2em 1.5em; }
+				.resume .skills { grid-template-columns: 1fr; }
+			}
+			@media screen and (max-width: 736px) {
+				#main > .main.resume { padding: 2em 1.5em 1em; }
+				.resume .cols { grid-template-columns: 1fr; }
+				.resume .skills, .resume .at, .resume .note, .resume article ul { font-size: 0.9em; }
+				.resume .skills div { display: block; }
+				.resume h4 { font-size: 1em; }
+				.resume .top { flex-wrap: wrap; gap: 0 1em; }
+				.resume .top span { font-size: 0.85em; }
+			}
+		</style>
 	</head>
 	<body class="is-preload">
 
@@ -56,113 +85,120 @@
 							</section>
 
 						<!-- First Section -->
-							<section id="first" class="main special">
-								<header class="major">
-									<h2>Technical Skills</h2>
-								</header>
-								<h5>
-									<b>Languages:</b> Python, JavaScript, SQL, HTML/CSS, Bash, PowerShell, Visual FoxPro<br>
-									<b>Web and APIs:</b> FastAPI, REST APIs, OAuth 2.0, JSON, WebRTC, background workers, responsive web pages<br>
-									<b>Databases:</b> SQL Server, DynamoDB<br>
-									<b>AI:</b> Claude API, Claude Code, prompt design, context design, structured JSON output, Whisper speech recognition<br>
-									<b>Cloud and delivery:</b> AWS (Lambda, S3, DynamoDB, CloudFront, Route 53), Cloudflare Workers, Git, GitHub Actions, CI/CD, Linux<br>
-									<b>Identity and systems:</b> Active Directory, Azure AD (Microsoft Entra), Group Policy, MFA (Okta, Authy), Microsoft 365, Windows<br>
-									<b>Tools:</b> Jira, Confluence, ServiceNow, Zendesk, Excel<br>
-								</h5>
-								<br>
-								<header class="major">
-									<h2>Experience</h2>
-								</header>
-								<h4><b>The Coeur d’Alene Window Company, Spokane, WA</b></h4>
-								<h5><b>IT Technician Lead</b></h5>
-								<h5>February 2022 – December 2026</h5>
-								<h6>
-									• Developed and fixed order entry features in the company’s ERP system using JavaScript, SQL Server and Git<br>
-									• Wrote SQL updates to the ERP database and added validation rules that catch out-of-range order sizes<br>
-									• Led IT support for 50+ employees across two manufacturing plants<br>
-									• Investigated and resolved network outages, connectivity failures and performance bottlenecks<br>
-									• Upgraded 40+ workstations from Windows 10 to Windows 11, including data backup, migration and user setup<br>
-									• Built and tracked the IT budget, reducing costs through vendor negotiations<br>
-								</h6>
-								<h4><b>The Coeur d’Alene Window Company, Spokane, WA</b></h4>
-								<h5><b>ERP Programmer</b></h5>
-								<h5>September 2020 – February 2022</h5>
-								<h6>
-									• Designed and built ERP features for customer service, scheduling, shipping and distribution teams<br>
-									• Maintained and improved the ERP system behind quoting, manufacturing, inventory control, scheduling and distribution<br>
-									• Built automated data export tools, reducing manual reporting time by over 50%<br>
-									• Resolved ERP issues for end users through troubleshooting and process documentation<br>
-									• Kept a list of IT projects with the resources and timeline for each one<br>
-									• Maintained shop floor equipment, including label printers, computers and barcode scanners<br>
-								</h6>
-								<h4><b>WSU Carson College Office of Technology, Pullman, WA</b></h4>
-								<h5><b>Lead Technician</b></h5>
-								<h5>October 2019 – August 2020</h5>
-								<h6>
-									• Coordinated a team of seven technicians supporting 100+ faculty and PhD students<br>
-									• Managed the college’s four-year computer upgrade project, overseeing $100K+ in equipment purchases<br>
-									• Organized and assigned videoconferencing requests every day<br>
-									• Provided hands-on support for hardware, software and networking issues<br>
-								</h6>
-								<h4><b>WSU Carson College Office of Technology, Pullman, WA</b></h4>
-								<h5><b>IT Technician</b></h5>
-								<h5>March 2018 – October 2019</h5>
-								<h6>
-									• Provided Tier 1 and Tier 2 support for 100+ computers in faculty and administrative offices<br>
-									• Installed and maintained workstations, digital displays, NUCs and Polycom videoconferencing systems<br>
-									• Supported live videoconferences, meetings and events<br>
-								</h6>
-								<br>
-								<header class="major">
-									<h2>Projects</h2>
-								</header>
-								<h4><b>Game Night: online multiplayer games with live video</b></h4>
-								<h5>November 2026 – Present | <a href="https://games.thezachjensen.com">games.thezachjensen.com</a></h5>
-								<h6>
-									• Built and launched a JavaScript web app with 10 games for up to 8 players, using Claude Code<br>
-									• Added live video with WebRTC and a serverless Cloudflare Worker API<br>
-									• Built real-time syncing that keeps the game state matched across every player’s browser<br>
-									• Protected the video API with rate limits, an allowed-sites list and short-lived credentials<br>
-									• Found and fixed live problems such as frozen webcams, and added automatic reconnection<br>
-									• Set up GitHub Actions to deploy the site whenever changes reach the main branch<br>
-								</h6>
-								<h4><b>ClipForge: AI video clipping application</b></h4>
-								<h5>December 2026 | <a href="https://thezachjensen.com/clipforge/">project page</a></h5>
-								<h6>
-									• Built a Python and FastAPI app with 35+ REST endpoints that turns livestreams into captioned clips<br>
-									• Built a pipeline that downloads audio, transcribes it on a GPU with Whisper and prepares it for the AI step<br>
-									• Connected Claude to transcripts using a JSON schema, so AI responses come back as structured data<br>
-									• Wrote checks that catch missing or malformed AI output, skip bad entries and fall back to a manual step<br>
-									• Added a feature where Claude studies top clips, writes a playbook and uses it as context in later requests<br>
-									• Kept people in control: users review and edit the AI’s picks before anything is rendered or posted<br>
-									• Integrated the YouTube, TikTok, Instagram and Twitch APIs, including OAuth sign-in<br>
-									• Built background workers for long video jobs, with progress tracking, retries and recovery after a restart<br>
-								</h6>
-								<h4><b>AWS Cloud Resume Challenge: this website</b></h4>
-								<h5>2024 – Present</h5>
-								<h6>
-									• Hosted the site on S3 behind CloudFront with HTTPS, and built a GitHub Actions CI/CD pipeline to deploy it<br>
-									• Wrote a Python AWS Lambda function that updates a visitor count in DynamoDB and returns it to the site<br>
-								</h6>
-								<h4><b>Senior Design Project: Pravega, Dell EMC Isilon</b></h4>
-								<h5>August 2019 – May 2020</h5>
-								<h6>
-									• Added distributed tracing to Pravega, a data streaming storage system, to help with error reports<br>
-									• Wrote and updated documentation to match the client’s requirements<br>
-									• Worked with team members to divide up the work<br>
-								</h6>
-								<br>
-								<header class="major">
-									<h2>Education</h2>
-								</header>
-								<h4><b>Washington State University, Pullman, WA</b></h4>
-								<h5>Bachelor of Science, Computer Science | May 2020</h5>
-								<h6>Relevant Coursework: Object-Oriented Programming, Software Engineering Principles, Data Mining, <br>
-									Advanced Data Structures, Web Development, Big Data, Software Design Project, Parallel Computing
-								</h6>
-								<h5>Sigma Alpha Epsilon – Web Master, Chaplain, Brotherhood Chair, Herald</h5>
-								<h4><b>University of Washington, Seattle, WA</b></h4>
-								<h5>Attended 2015 – 2017</h5>
+							<section id="first" class="main resume">
+								<h2>Technical Skills</h2>
+								<dl class="skills">
+									<div><dt>Languages</dt><dd>Python, JavaScript, SQL, HTML/CSS, Bash, PowerShell, Visual FoxPro</dd></div>
+									<div><dt>Web and APIs</dt><dd>FastAPI, REST APIs, OAuth 2.0, JSON, WebRTC, background workers, responsive web pages</dd></div>
+									<div><dt>Databases</dt><dd>SQL Server, DynamoDB</dd></div>
+									<div><dt>AI</dt><dd>Claude API, Claude Code, prompt design, context design, structured JSON output, Whisper speech recognition</dd></div>
+									<div><dt>Cloud and delivery</dt><dd>AWS (Lambda, S3, DynamoDB, CloudFront, Route 53), Cloudflare Workers, Git, GitHub Actions, CI/CD, Linux</dd></div>
+									<div><dt>Identity and systems</dt><dd>Active Directory, Azure AD (Microsoft Entra), Group Policy, MFA (Okta, Authy), Microsoft 365, Windows</dd></div>
+									<div><dt>Tools</dt><dd>Jira, Confluence, ServiceNow, Zendesk, Excel</dd></div>
+								</dl>
+								<h2>Experience</h2>
+								<div class="cols">
+									<article>
+										<div class="top"><h4>IT Technician Lead</h4><span>February 2022 – December 2026</span></div>
+										<p class="at">The Coeur d’Alene Window Company, Spokane, WA</p>
+										<ul>
+											<li>Developed and fixed order entry features in the company’s ERP system using JavaScript, SQL Server and Git</li>
+											<li>Wrote SQL updates to the ERP database and added validation rules that catch out-of-range order sizes</li>
+											<li>Led IT support for 50+ employees across two manufacturing plants</li>
+											<li>Investigated and resolved network outages, connectivity failures and performance bottlenecks</li>
+											<li>Upgraded 40+ workstations from Windows 10 to Windows 11, including data backup, migration and user setup</li>
+											<li>Built and tracked the IT budget, reducing costs through vendor negotiations</li>
+										</ul>
+									</article>
+									<article>
+										<div class="top"><h4>ERP Programmer</h4><span>September 2020 – February 2022</span></div>
+										<p class="at">The Coeur d’Alene Window Company, Spokane, WA</p>
+										<ul>
+											<li>Designed and built ERP features for customer service, scheduling, shipping and distribution teams</li>
+											<li>Maintained and improved the ERP system behind quoting, manufacturing, inventory control, scheduling and distribution</li>
+											<li>Built automated data export tools, reducing manual reporting time by over 50%</li>
+											<li>Resolved ERP issues for end users through troubleshooting and process documentation</li>
+											<li>Kept a list of IT projects with the resources and timeline for each one</li>
+											<li>Maintained shop floor equipment, including label printers, computers and barcode scanners</li>
+										</ul>
+									</article>
+									<article>
+										<div class="top"><h4>Lead Technician</h4><span>October 2019 – August 2020</span></div>
+										<p class="at">WSU Carson College Office of Technology, Pullman, WA</p>
+										<ul>
+											<li>Coordinated a team of seven technicians supporting 100+ faculty and PhD students</li>
+											<li>Managed the college’s four-year computer upgrade project, overseeing $100K+ in equipment purchases</li>
+											<li>Organized and assigned videoconferencing requests every day</li>
+											<li>Provided hands-on support for hardware, software and networking issues</li>
+										</ul>
+									</article>
+									<article>
+										<div class="top"><h4>IT Technician</h4><span>March 2018 – October 2019</span></div>
+										<p class="at">WSU Carson College Office of Technology, Pullman, WA</p>
+										<ul>
+											<li>Provided Tier 1 and Tier 2 support for 100+ computers in faculty and administrative offices</li>
+											<li>Installed and maintained workstations, digital displays, NUCs and Polycom videoconferencing systems</li>
+											<li>Supported live videoconferences, meetings and events</li>
+										</ul>
+									</article>
+								</div>
+								<h2>Projects</h2>
+								<div class="cols">
+									<article>
+										<div class="top"><h4>Game Night: online multiplayer games with live video</h4><span>November 2026 – Present</span></div>
+										<p class="at"><a href="https://games.thezachjensen.com">games.thezachjensen.com</a></p>
+										<ul>
+											<li>Built and launched a JavaScript web app with 10 games for up to 8 players, using Claude Code</li>
+											<li>Added live video with WebRTC and a serverless Cloudflare Worker API</li>
+											<li>Built real-time syncing that keeps the game state matched across every player’s browser</li>
+											<li>Protected the video API with rate limits, an allowed-sites list and short-lived credentials</li>
+											<li>Found and fixed live problems such as frozen webcams, and added automatic reconnection</li>
+											<li>Set up GitHub Actions to deploy the site whenever changes reach the main branch</li>
+										</ul>
+									</article>
+									<article>
+										<div class="top"><h4>ClipForge: AI video clipping application</h4><span>December 2026</span></div>
+										<p class="at"><a href="https://thezachjensen.com/clipforge/">project page</a></p>
+										<ul>
+											<li>Built a Python and FastAPI app with 35+ REST endpoints that turns livestreams into captioned clips</li>
+											<li>Built a pipeline that downloads audio, transcribes it on a GPU with Whisper and prepares it for the AI step</li>
+											<li>Connected Claude to transcripts using a JSON schema, so AI responses come back as structured data</li>
+											<li>Wrote checks that catch missing or malformed AI output, skip bad entries and fall back to a manual step</li>
+											<li>Added a feature where Claude studies top clips, writes a playbook and uses it as context in later requests</li>
+											<li>Kept people in control: users review and edit the AI’s picks before anything is rendered or posted</li>
+											<li>Integrated the YouTube, TikTok, Instagram and Twitch APIs, including OAuth sign-in</li>
+											<li>Built background workers for long video jobs, with progress tracking, retries and recovery after a restart</li>
+										</ul>
+									</article>
+									<article>
+										<div class="top"><h4>AWS Cloud Resume Challenge: this website</h4><span>2024 – Present</span></div>
+										<ul>
+											<li>Hosted the site on S3 behind CloudFront with HTTPS, and built a GitHub Actions CI/CD pipeline to deploy it</li>
+											<li>Wrote a Python AWS Lambda function that updates a visitor count in DynamoDB and returns it to the site</li>
+										</ul>
+									</article>
+									<article>
+										<div class="top"><h4>Senior Design Project: Pravega, Dell EMC Isilon</h4><span>August 2019 – May 2020</span></div>
+										<ul>
+											<li>Added distributed tracing to Pravega, a data streaming storage system, to help with error reports</li>
+											<li>Wrote and updated documentation to match the client’s requirements</li>
+											<li>Worked with team members to divide up the work</li>
+										</ul>
+									</article>
+								</div>
+								<h2>Education</h2>
+								<div class="cols">
+									<article>
+										<div class="top"><h4>Washington State University, Pullman, WA</h4><span>May 2020</span></div>
+										<p class="at">Bachelor of Science, Computer Science</p>
+										<p class="note">Relevant Coursework: Object-Oriented Programming, Software Engineering Principles, Data Mining, Advanced Data Structures, Web Development, Big Data, Software Design Project, Parallel Computing</p>
+										<p class="note">Sigma Alpha Epsilon – Web Master, Chaplain, Brotherhood Chair, Herald</p>
+									</article>
+									<article>
+										<div class="top"><h4>University of Washington, Seattle, WA</h4><span>Attended 2015 – 2017</span></div>
+									</article>
+								</div>
+
 							</section>
 
 						<!-- Second Section -->

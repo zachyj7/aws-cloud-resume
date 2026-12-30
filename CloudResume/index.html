@@ -71,7 +71,7 @@
 										</header>
 										<p>I’m Zach, a software developer in Spokane, Washington, with a computer science degree from Washington State University. I’m looking for a full stack or AI development role where I can take useful software from the first idea to the people who rely on it.</p>
 										<p>I spent the last six years at a manufacturing company, building and maintaining features in its ERP system, most recently with JavaScript and SQL Server. I worked directly with the customer service, scheduling and shipping teams who used them, and my data export tools cut manual reporting time by over 50%. I also led IT support for 50+ employees across two plants, so I’m used to tracking down problems and explaining them in plain language.</p>
-										<p>In my own time, I build and launch projects with Python, JavaScript and Claude. <a href="https://games.thezachjensen.com">Game Night</a> is a multiplayer game site with live video, and <a href="https://thezachjensen.com/clipforge/">ClipForge</a> uses AI to turn long livestreams into short captioned clips. This website runs on AWS, and you can read how I built all three in the Blog section below.</p>
+										<p>In my own time, I build and launch projects with Python, JavaScript and Claude. <a href="https://games.thezachjensen.com">City Apps</a> is a collection of five free browser games, from a family game night with live webcams to an open-world 3D adventure, and <a href="https://thezachjensen.com/clipforge/">ClipForge</a> uses AI to turn long livestreams into short captioned clips. This website runs on AWS, and you can read how I built all three in the Blog section below.</p>
 										<p>I’ve always loved computers and learning how things work. I’d like to bring that curiosity, along with my experience supporting real users, to a team that builds software.</p>
 										<h5 class="websiteviews">Can't Read View Count</h5>
 									</div>
@@ -140,11 +140,11 @@
 								<h2>Projects</h2>
 								<div class="cols">
 									<article>
-										<div class="top"><h4>Game Night: online multiplayer games with live video</h4><span>November 2026 – Present</span></div>
+										<div class="top"><h4>City Apps: a collection of free browser games</h4><span>November 2026 – Present</span></div>
 										<p class="at"><a href="https://games.thezachjensen.com">games.thezachjensen.com</a></p>
 										<ul>
-											<li>Built and launched a JavaScript web app with 10 games for up to 8 players, using Claude Code</li>
-											<li>Added live video with WebRTC and a serverless Cloudflare Worker API</li>
+											<li>Built and launched five free games in JavaScript, using Claude Code: a family game night, an open-world 3D RPG, a play-money 3D casino, daily speedrun challenges and a trivia board</li>
+											<li>Added live webcams to the game night for up to 8 players, with WebRTC and a serverless Cloudflare Worker API</li>
 											<li>Built real-time syncing that keeps the game state matched across every player’s browser</li>
 											<li>Protected the video API with rate limits, an allowed-sites list and short-lived credentials</li>
 											<li>Found and fixed live problems such as frozen webcams, and added automatic reconnection</li>
@@ -206,8 +206,8 @@
 								<ul class="features">
 									<li>
 										<span class="icon solid major style3 fa-gamepad"></span>
-										<h3>Game Night</h3>
-										<p>An online game night with 10 multiplayer games for up to 8 players, with everyone’s webcam around the table. It is written in JavaScript, with live video over WebRTC, and was built with Claude Code. <a href="https://games.thezachjensen.com">Play it here</a></p>
+										<h3>City Apps</h3>
+										<p>A collection of five free games you play in your browser: a family game night with live webcams, an open-world RPG, a play-money 3D casino, daily speedrun challenges and a trivia board. Written in JavaScript and built with Claude Code. <a href="https://games.thezachjensen.com">Play them here</a></p>
 									</li>
 									<li>
 										<span class="icon solid major style5 fa-video"></span>
@@ -238,13 +238,17 @@
 							<section id="cta" class="main special">
 								<header class="major">
 									<h2>Blog</h2>
-									<p>Game Night: Family Games With Everyone at the Table (November 2026)</p>
+									<p>City Apps: Free Games in Your Browser (November 2026)</p>
 									<h5>
-										Game Night started as an online version of the tile rummy game my family plays at the kitchen table, so people in different houses could play together and still see each other. It now has 10 games for up to 8 players, including chess, dominoes and mahjong. I built it with Claude Code.
+										City Apps is my collection of free games that run in a web browser on a phone, tablet or computer, with nothing to download and no account to make. There are five so far: a family game night, an open-world RPG, a 3D casino with play money, a set of daily speedrun challenges, and a trivia board for the living room. I built them with Claude Code.
 									</h5>
 									<br>
 									<h5>
-										The biggest decision was to skip having a game server. One player’s browser acts as the referee and holds the real state of the game, and everyone else’s browser stays in sync with it. The site itself is just static files, and GitHub Actions puts them online whenever I push a change.
+										The game night started as an online version of the tile rummy game my family plays at the kitchen table, so people in different houses could play together and still see each other. It now has 10 games for up to 8 players, including chess, dominoes and mahjong.
+									</h5>
+									<br>
+									<h5>
+										The biggest decision for the game night was to skip having a game server. One player’s browser acts as the referee and holds the real state of the game, and everyone else’s browser stays in sync with it. The site itself is just static files, and GitHub Actions puts them online whenever I push a change.
 									</h5>
 									<br>
 									<h5>
@@ -252,7 +256,7 @@
 									</h5>
 									<br>
 									<h5>
-										You can try it at <a href="https://games.thezachjensen.com">games.thezachjensen.com</a>.
+										You can play all five at <a href="https://games.thezachjensen.com">games.thezachjensen.com</a>.
 									</h5>
 									<br>
 									<p>ClipForge: Finding the Best Moments With AI (December 2026)</p>
@@ -311,7 +315,7 @@
 									<h5>
 										Making this website taught me so much about AWS and cloud in general, but it was just the starting point. When I first wrote this, I was studying for the 
 										CLF-C02 AWS Cloud Practitioner exam provided by Amazon. As nice as having a certification is, I think it is still really important to use the knowledge I’ve gained on real 
-										projects. I said then that I wanted to add more side projects to the portfolio section of my site, and you can now find Game Night and ClipForge there. Both gave me more 
+										projects. I said then that I wanted to add more side projects to the portfolio section of my site, and you can now find City Apps and ClipForge there. Both gave me more 
 										hands-on experience with the kinds of tools I first used here, and I’m looking forward to building more!
 									</h5>
 								</header>

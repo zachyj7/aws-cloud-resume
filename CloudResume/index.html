@@ -174,6 +174,16 @@
 								</header>
 								<ul class="features">
 									<li>
+										<span class="icon solid major style3 fa-gamepad"></span>
+										<h3>Game Night</h3>
+										<p>An online game night with 10 multiplayer games for up to 8 players, with everyone’s webcam around the table. It is written in JavaScript, with live video over WebRTC, and was built with Claude Code. <a href="https://games.thezachjensen.com">Play it here</a></p>
+									</li>
+									<li>
+										<span class="icon solid major style5 fa-video"></span>
+										<h3>ClipForge</h3>
+										<p>A Python and FastAPI app that turns long livestreams into short captioned clips. Whisper writes the transcript, Claude suggests the best moments, and a person reviews every pick before it is posted. <a href="https://thezachjensen.com/clipforge/">See the project page</a></p>
+									</li>
+									<li>
 										<span class="icon solid major style1 fa-code"></span>
 										<h3>Apex Legends Map Tracker</h3>
 										<p>This is a simple app that tracks which of the 4 rotating maps is currently live in the game Apex Legends. It is written in Python and uses 
@@ -197,9 +207,39 @@
 							<section id="cta" class="main special">
 								<header class="major">
 									<h2>Blog</h2>
-									<p>Inspiration</p>
+									<p>Game Night: Family Games With Everyone at the Table (November 2026)</p>
 									<h5>
-										The motivation for this website came to me while I was researching alternative solutions for the data storage at my current job. It seemed everything I read mentioned 
+										Game Night started as an online version of the tile rummy game my family plays at the kitchen table, so people in different houses could play together and still see each other. It now has 10 games for up to 8 players, including chess, dominoes and mahjong. I built it with Claude Code.
+									</h5>
+									<br>
+									<h5>
+										The biggest decision was to skip having a game server. One player’s browser acts as the referee and holds the real state of the game, and everyone else’s browser stays in sync with it. The site itself is just static files, and GitHub Actions puts them online whenever I push a change.
+									</h5>
+									<br>
+									<h5>
+										Video was the hard part. At first, every phone had to send its camera separately to each of the other players, which could mean seven uploads at once, so the picture had to stay small and choppy. I moved the video to a Cloudflare service, so each camera is now sent once and copied to everyone from there. A small Cloudflare Worker keeps the secret keys out of the page. I also tracked down why webcams would sometimes freeze, and added automatic reconnection.
+									</h5>
+									<br>
+									<h5>
+										You can try it at <a href="https://games.thezachjensen.com">games.thezachjensen.com</a>.
+									</h5>
+									<br>
+									<p>ClipForge: Finding the Best Moments With AI (December 2026)</p>
+									<h5>
+										ClipForge takes a long livestream and turns it into short, vertical clips with captions. It is a Python and FastAPI app that runs on my own computer. It downloads the audio, uses Whisper to write a transcript, and then has Claude read the transcript and suggest the moments worth clipping.
+									</h5>
+									<br>
+									<h5>
+										The main lesson was not to assume the AI’s answer will be usable. I ask Claude for its picks in a fixed format, and the app checks them before using them. If an entry is missing something, it gets skipped, and if the whole step fails, there is a manual way to finish it. I also review and edit the picks before anything is posted.
+									</h5>
+									<br>
+									<h5>
+										Long videos take a while to process, so that work runs in the background with progress tracking, retries, and a way to pick up again after a restart. You can read more on the <a href="https://thezachjensen.com/clipforge/">project page</a>.
+									</h5>
+									<br>
+									<p>How I Built This Website: Inspiration</p>
+									<h5>
+										The motivation for this website came to me while I was researching alternative solutions for data storage at the job I had at the time. It seemed everything I read mentioned 
 										some sort of “Cloud” storage. But did I really know what “Cloud” storage was? Did I know what was happening behind the scenes to make all of this happen? The answer 
 										to both at the time was a definite no. So, to get a better understanding of the concepts and practices that go into it, I started looking for easy intro projects to 
 										get my hands dirty. One thing led to the next, and I found out about this Cloud Resume Challenge. I figured this was a fantastic way to not only further my 
@@ -238,11 +278,10 @@
 									<br>
 									<p>Getting Certified</p>
 									<h5>
-										Making this website has taught me so much about AWS and cloud in general, but it is just the starting point. To further my knowledge in cloud, I am currently studying to pass the 
-										CLF-C02 AWS Cloud Practitioner exam provided by Amazon. Once that is complete, I will update the certifications section on my website with the corresponding badge. However, 
-										as nice as having a certification is, I think it is still really important to use the knowledge I’ve gained on real projects. So expect the portfolio section of my site to 
-										be updated with more side projects I’ve completed. I want to implement these to get more hand-on experience with the tools I used here. As for now though, I’m happy with the 
-										site I made and am looking forward to working more with cloud technology!
+										Making this website taught me so much about AWS and cloud in general, but it was just the starting point. When I first wrote this, I was studying for the 
+										CLF-C02 AWS Cloud Practitioner exam provided by Amazon. As nice as having a certification is, I think it is still really important to use the knowledge I’ve gained on real 
+										projects. I said then that I wanted to add more side projects to the portfolio section of my site, and you can now find Game Night and ClipForge there. Both gave me more 
+										hands-on experience with the kinds of tools I first used here, and I’m looking forward to building more!
 									</h5>
 								</header>
 

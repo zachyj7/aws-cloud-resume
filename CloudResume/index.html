@@ -35,7 +35,14 @@
 				.resume .top { flex-wrap: wrap; gap: 0 1em; }
 				.resume .top span { font-size: 0.85em; }
 			}
-		</style>
+			.certs { display: flex; flex-wrap: wrap; justify-content: center; gap: 2em; }
+	.cert-badge { width: 150px; min-height: 240px; }
+	.cert-card { box-sizing: border-box; width: 150px; height: 240px; padding: 28px 10px 12px; display: flex; flex-direction: column; align-items: center; border: 1px solid #ddd; background: #fff; font-size: 14px; line-height: 1.5; text-align: center; }
+	.cert-card .cert-mark { width: 88px; height: 88px; margin-bottom: 18px; border-radius: 50%; background: #1f3a5f; color: #fff; font-size: 34px; font-weight: 600; line-height: 88px; }
+	.cert-card strong { font-size: 16px; }
+	.cert-card em { font-size: 13px; }
+	.cert-card .cert-verify { margin-top: auto; text-decoration: underline; }
+</style>
 	</head>
 	<body class="is-preload">
 
@@ -111,7 +118,7 @@
 										<ul>
 											<li>Designed and built ERP features for customer service, scheduling, shipping and distribution teams</li>
 											<li>Maintained and improved the ERP system behind quoting, manufacturing, inventory control, scheduling and distribution</li>
-											<li>Built automated data export tools, reducing manual reporting time by over 50%</li>
+											<li>Built automated data export tools to reduce manual reporting</li>
 											<li>Resolved ERP issues for end users through troubleshooting and process documentation</li>
 											<li>Kept a list of IT projects with the resources and timeline for each one</li>
 											<li>Maintained shop floor equipment, including label printers, computers and barcode scanners</li>
@@ -215,7 +222,17 @@
 								<header class="major">
 									<h2>Certifications</h2>
 								</header>
-								<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="ccb7a627-deae-4b3b-9426-e58b081d4290" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+								<div class="certs">
+									<a class="cert-card" href="https://cp.certmetrics.com/comptia/en/public/verify/credential/c167c42f5a664bdca564ce042dd5cb0c" target="_blank" rel="noopener">
+										<span class="cert-mark" aria-hidden="true">A+</span>
+										<strong>CompTIA A+</strong>
+										<em>Issuer: CompTIA</em>
+										<span>Active since April 2026</span>
+										<span class="cert-verify">Verify</span>
+									</a>
+									<div class="cert-badge"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="ccb7a627-deae-4b3b-9426-e58b081d4290" data-share-badge-host="https://www.credly.com"></div></div>
+								</div>
+								<script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
 								
 							</section>
 
@@ -223,40 +240,6 @@
 							<section id="cta" class="main special">
 								<header class="major">
 									<h2>Blog</h2>
-									<p>City Apps: Free Games in Your Browser (November 2026)</p>
-									<h5>
-										City Apps is my collection of free games that run in a web browser on a phone, tablet or computer, with nothing to download and no account to make. There are four so far: a family game night, an open-world RPG, a 3D casino with play money, and a set of daily speedrun challenges. I built them with Claude Code.
-									</h5>
-									<br>
-									<h5>
-										The game night started as an online version of the tile rummy game my family plays at the kitchen table, so people in different houses could play together and still see each other. It now has 10 games for up to 8 players, including chess, dominoes and mahjong.
-									</h5>
-									<br>
-									<h5>
-										The biggest decision for the game night was to skip having a game server. One player’s browser acts as the referee and holds the real state of the game, and everyone else’s browser stays in sync with it. The site itself is just static files, and GitHub Actions puts them online whenever I push a change.
-									</h5>
-									<br>
-									<h5>
-										Video was the hard part. At first, every phone had to send its camera separately to each of the other players, which could mean seven uploads at once, so the picture had to stay small and choppy. I moved the video to a Cloudflare service, so each camera is now sent once and copied to everyone from there. A small Cloudflare Worker keeps the secret keys out of the page. I also tracked down why webcams would sometimes freeze, and added automatic reconnection.
-									</h5>
-									<br>
-									<h5>
-										You can play all four at <a href="https://games.thezachjensen.com">games.thezachjensen.com</a>.
-									</h5>
-									<br>
-									<p>ClipForge: Finding the Best Moments With AI (December 2026)</p>
-									<h5>
-										ClipForge takes a long livestream and turns it into short, vertical clips with captions. It is a Python and FastAPI app that runs on my own computer. It downloads the audio, uses Whisper to write a transcript, and then has Claude read the transcript and suggest the moments worth clipping.
-									</h5>
-									<br>
-									<h5>
-										The main lesson was not to assume the AI’s answer will be usable. I ask Claude for its picks in a fixed format, and the app checks them before using them. If an entry is missing something, it gets skipped, and if the whole step fails, there is a manual way to finish it. I also review and edit the picks before anything is posted.
-									</h5>
-									<br>
-									<h5>
-										Long videos take a while to process, so that work runs in the background with progress tracking, retries, and a way to pick up again after a restart. You can read more on the <a href="https://thezachjensen.com/clipforge/">project page</a>.
-									</h5>
-									<br>
 									<p>How I Built This Website: Inspiration</p>
 									<h5>
 										The motivation for this website came to me while I was researching alternative solutions for data storage at the job I had at the time. It seemed everything I read mentioned 
@@ -302,6 +285,40 @@
 										CLF-C02 AWS Cloud Practitioner exam provided by Amazon. As nice as having a certification is, I think it is still really important to use the knowledge I’ve gained on real 
 										projects. I said then that I wanted to add more side projects to the portfolio section of my site, and you can now find City Apps and ClipForge there. Both gave me more 
 										hands-on experience with the kinds of tools I first used here, and I’m looking forward to building more!
+									</h5>
+									<br>
+									<p>City Apps: Free Games in Your Browser (November 2026)</p>
+									<h5>
+										City Apps is my collection of free games that run in a web browser on a phone, tablet or computer, with nothing to download and no account to make. There are four so far: a family game night, an open-world RPG, a 3D casino with play money, and a set of daily speedrun challenges. I built them with Claude Code.
+									</h5>
+									<br>
+									<h5>
+										The game night started as an online version of the tile rummy game my family plays at the kitchen table, so people in different houses could play together and still see each other. It now has 10 games for up to 8 players, including chess, dominoes and mahjong.
+									</h5>
+									<br>
+									<h5>
+										The biggest decision for the game night was to skip having a game server. One player’s browser acts as the referee and holds the real state of the game, and everyone else’s browser stays in sync with it. The site itself is just static files, and GitHub Actions puts them online whenever I push a change.
+									</h5>
+									<br>
+									<h5>
+										Video was the hard part. At first, every phone had to send its camera separately to each of the other players, which could mean seven uploads at once, so the picture had to stay small and choppy. I moved the video to a Cloudflare service, so each camera is now sent once and copied to everyone from there. A small Cloudflare Worker keeps the secret keys out of the page. I also tracked down why webcams would sometimes freeze, and added automatic reconnection.
+									</h5>
+									<br>
+									<h5>
+										You can play all four at <a href="https://games.thezachjensen.com">games.thezachjensen.com</a>.
+									</h5>
+									<br>
+									<p>ClipForge: Finding the Best Moments With AI (December 2026)</p>
+									<h5>
+										ClipForge takes a long livestream and turns it into short, vertical clips with captions. It is a Python and FastAPI app that runs on my own computer. It downloads the audio, uses Whisper to write a transcript, and then has Claude read the transcript and suggest the moments worth clipping.
+									</h5>
+									<br>
+									<h5>
+										The main lesson was not to assume the AI’s answer will be usable. I ask Claude for its picks in a fixed format, and the app checks them before using them. If an entry is missing something, it gets skipped, and if the whole step fails, there is a manual way to finish it. I also review and edit the picks before anything is posted.
+									</h5>
+									<br>
+									<h5>
+										Long videos take a while to process, so that work runs in the background with progress tracking, retries, and a way to pick up again after a restart. You can read more on the <a href="https://thezachjensen.com/clipforge/">project page</a>.
 									</h5>
 								</header>
 
